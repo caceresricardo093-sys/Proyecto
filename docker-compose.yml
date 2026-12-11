@@ -1,0 +1,21 @@
+services:
+  suricata:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: local/suricata:ubuntu2604
+    container_name: suricata-ids
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      SURICATA_MODE: ips
+      SURICATA_NFQ: "0"
+      SURICATA_IFACE: ens37
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_NICE
+    volumes:
+      - ./config:/etc/suricata
+      - ./rules:/var/lib/suricata
+      - ./logs:/var/log/suricata
