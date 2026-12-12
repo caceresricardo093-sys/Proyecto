@@ -23,3 +23,9 @@ Analizar un PCAP y reconstruir la línea de tiempo (MTTD/MTTR).
 5	Parcial: MTTD en modo IDS medido; MTTR en IPS pendiente
 
 2. Arquitectura
+flowchart LR
+    K[Kali Linux<br/>Atacante - WAN] -->|Nmap, SMB, HTTP| F[FortiGate-VM64<br/>port1 WAN / port2 LAN]
+    F -->|VIP, NAT disable| L{{LAN 192.168.10.0/24}}
+    L --> U[UBU-SOC 192.168.10.10<br/>Suricata + Wazuh en Docker]
+    L --> W[WIN-SRV22 192.168.10.20<br/>Agente Wazuh 4.9.0]
+    F -. syslog UDP 514 .-> U
